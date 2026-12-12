@@ -171,6 +171,7 @@ function init() {
   const w = new THREE.Vector3();          // 角速度（世界坐标，弧度/秒）
   let dragging = false, accX = 0, accY = 0, lastX = 0, lastY = 0;
   let idleSince = performance.now();
+  let idleTurning = false;
 
   canvas.addEventListener("pointerdown", (e) => {
     dragging = true;
@@ -202,6 +203,7 @@ function init() {
 
   function step(dt, now) {
     if (dragging) {
+      idleTurning = false;
       // 手指想让它转多快 → 方块慢慢追上这个速度（质量大，追得慢）
       wTarget.set(accY, accX, 0).multiplyScalar(DRAG_GAIN / dt);
       accX = accY = 0;
@@ -211,7 +213,8 @@ function init() {
       // 摩擦
       w.multiplyScalar(Math.exp(-FRICTION * dt));
       // 转得快时，目标面跟着换；慢下来后锁定，弹簧把它拉过去
-      if (w.length() > 0.7) target = nearestRest(q);
+      // 自动翻面时保留目标，否则刚加速就会被吸回原来的面。
+      if (!idleTurning && w.length() > 0.7) target = nearestRest(q);
 
       errQ.copy(target).multiply(tmpQ.copy(q).invert());
       if (errQ.w < 0) { errQ.x *= -1; errQ.y *= -1; errQ.z *= -1; errQ.w *= -1; }
@@ -226,6 +229,7 @@ function init() {
       // 静止够久了，自己沉沉地翻一面
       if (!reduceMotion && now - idleSince > IDLE_TURN && w.length() < 0.02 && angle < 0.01) {
         target = new THREE.Quaternion().setFromAxisAngle(Y, -Math.PI / 2).multiply(target);
+        idleTurning = true;
         idleSince = now;
       }
     }
