@@ -15,8 +15,30 @@ const SPRING = 3.0;       // 落定到某个面时的回复力
 const DAMPING = 2.1;      // 落定时的阻尼（越小回摆越明显）
 const IDLE_TURN = 9000;   // 没人碰多久后自己缓缓翻一面（毫秒）
 
+// 烫金字：古典衬线体 Cormorant Garamond（index.html 里从 Google Fonts 加载），比面略小、字距放宽
+const FOIL_FONT = '"Cormorant Garamond", Georgia, serif';
+const FOIL_WEIGHT = "600";
+const FOIL_SCALE = 0.92;   // 字号倍数
+const FOIL_SPACING = 1.4;  // 字距倍数
+
 const canvas = document.getElementById("stage");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// 从默认正面起，按自动翻转的顺序排列：+Z、+X、−Z
+const profiles = [
+  ["KAYA", "DARIA FENG", "https://app.kayaclimb.com/share/profile?id=285168&childId=null&suid=285168"],
+  ["GITHUB", "DARIAFUNG", "https://github.com/dariafung"],
+  ["ITCH.IO", "DARIAFENG", "https://dariafeng.itch.io"],
+];
+for (const [site, name, url] of profiles) {
+  const link = document.createElement("a");
+  link.className = "sr-only";
+  link.textContent = site + ": " + name;
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  canvas.parentElement.append(link);
+}
 
 let renderer;
 try {
@@ -141,6 +163,61 @@ function init() {
   holder.add(cube);
   scene.add(holder);
 
+  /* ---------- 烫金字 ---------- */
+  const labels = [];
+  const labelGeometry = new THREE.PlaneGeometry(0.66 * SIZE, 0.22 * SIZE);
+  function foilMask(site, name) {
+    const mask = document.createElement("canvas");
+    mask.width = 1536;
+    mask.height = 512;
+    const ctx = mask.getContext("2d");
+    ctx.fillStyle = "black";
+    ctx.fillRect(0, 0, mask.width, mask.height);
+    ctx.fillStyle = "white";
+
+    function line(text, size, spacing, baseline) {
+      ctx.font = FOIL_WEIGHT + " " + Math.round(size * FOIL_SCALE) + "px " + FOIL_FONT;
+      const widths = [...text].map(char => ctx.measureText(char).width + spacing);
+      const width = widths.reduce((sum, w) => sum + w, 0) - spacing;
+      let x = (mask.width - width) / 2;
+      for (let i = 0; i < text.length; i++) {
+        ctx.fillText(text[i], x, baseline);
+        x += widths[i];
+      }
+    }
+    // 两行上下居中：上面小字（网站名），下面大字（账号）
+    const k = FOIL_SCALE, gap = 70 * k, top = 256 - (76 * k + gap + 128 * k) / 2;
+    line(site, 108, 34 * FOIL_SPACING, top + 76 * k);
+    line(name, 183, 32 * FOIL_SPACING, top + 76 * k + gap + 128 * k);
+
+    const texture = new THREE.CanvasTexture(mask);
+    texture.colorSpace = THREE.NoColorSpace; // 只取遮罩的线性灰度
+    texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    return texture;
+  }
+
+  async function addLabels() {
+    try {
+      await document.fonts.load(FOIL_WEIGHT + " 64px " + FOIL_FONT);
+    } catch { /* 字体不可用时用系统衬线体 */ }
+    profiles.forEach(([site, name, url], i) => {
+      const material = new THREE.MeshStandardMaterial({
+        color: 0xd4a649, metalness: 1, roughness: 0.3,
+        emissive: 0xd4a649, emissiveIntensity: 0.45, // 映到底部暗色时仍能读清
+        alphaMap: foilMask(site, name), alphaTest: 0.02,
+        transparent: true, depthWrite: false, side: THREE.FrontSide,
+        polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+      });
+      const label = new THREE.Mesh(labelGeometry, material);
+      label.rotation.y = i * Math.PI / 2;
+      label.translateZ(SIZE / 2 + 0.0015);
+      label.userData.url = url;
+      cube.add(label);
+      labels.push(label);
+    });
+  }
+  addLabels();
+
   /* ---------- 旋转物理 ---------- */
   // 默认视角：稍微仰视，能同时看到三个面
   const VIEW = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.32, 0.62, 0, "XYZ"));
@@ -173,7 +250,33 @@ function init() {
   let idleSince = performance.now();
   let idleTurning = false;
 
+  // 只检测字牌；FrontSide 会剔除背向相机的面。
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  let hovering = false, tap = null;
+  function locate(e) {
+    const rect = canvas.getBoundingClientRect();
+    pointer.set(2 * (e.clientX - rect.left) / rect.width - 1,
+                1 - 2 * (e.clientY - rect.top) / rect.height);
+    hovering = e.pointerType !== "touch";
+  }
+  function labelAtPointer() {
+    raycaster.setFromCamera(pointer, camera);
+    return raycaster.intersectObjects(labels, false)[0]?.object;
+  }
+  function moved(e) {
+    return Math.hypot(e.clientX - tap.x, e.clientY - tap.y) >= 6;
+  }
+  canvas.addEventListener("pointerleave", () => {
+    hovering = false;
+    canvas.style.cursor = "";
+  });
   canvas.addEventListener("pointerdown", (e) => {
+    if (dragging) { tap = null; return; }
+    locate(e);
+    const label = e.button === 0 && labelAtPointer();
+    tap = label && { label, x: e.clientX, y: e.clientY, time: e.timeStamp };
+    canvas.style.cursor = "";
     dragging = true;
     canvas.setPointerCapture(e.pointerId);
     canvas.classList.add("dragging");
@@ -181,16 +284,24 @@ function init() {
     accX = accY = 0;
   });
   canvas.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
+    if (!dragging) { locate(e); return; }
+    if (!canvas.hasPointerCapture(e.pointerId)) return;
+    if (tap && moved(e)) tap = null; // 拖出去再回到原点也不算点击
     accX += e.clientX - lastX;
     accY += e.clientY - lastY;
     lastX = e.clientX; lastY = e.clientY;
   });
-  const release = () => {
-    if (!dragging) return;
+  const release = (e) => {
+    if (!dragging || !canvas.hasPointerCapture(e.pointerId)) return;
     dragging = false;
     canvas.classList.remove("dragging");
     idleSince = performance.now();
+    locate(e);
+    if (e.type === "pointerup" && tap && !moved(e) && e.timeStamp - tap.time < 350 &&
+        labelAtPointer() === tap.label) {
+      window.open(tap.label.userData.url, "_blank", "noopener");
+    }
+    tap = null;
   };
   canvas.addEventListener("pointerup", release);
   canvas.addEventListener("pointercancel", release);
@@ -272,6 +383,11 @@ function init() {
     renderer.clear();
     renderer.render(skyScene, skyCam);
     renderer.render(scene, camera);
+    // 指针静止时，方块也会自己飘动、翻面。
+    if (hovering && !dragging) {
+      const cursor = labelAtPointer() ? "pointer" : "";
+      if (canvas.style.cursor !== cursor) canvas.style.cursor = cursor;
+    }
     requestAnimationFrame(frame);
   }
 
