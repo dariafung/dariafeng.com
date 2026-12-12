@@ -188,6 +188,25 @@ a.theme-otf:hover { border-color: #4d463a; box-shadow: inset 0 0 0 1px #6b6250, 
 a.theme-otf:hover .pc-cover img { filter: brightness(1.05) sepia(0); transform: scale(1.02); }
 a.theme-otf:hover .pc-play { background: #e13c35; }
 
+/* fitcheck：照 app 本身的样子（Schibsted Grotesk + Newsreader，黑白、直角、细灰线） */
+.theme-fitcheck {
+  --fc-ink: #111; --fc-line: #e2e2df; --fc-tile: #f0f0ee;
+  background: #fff; color: var(--fc-ink);
+  border: 1px solid var(--fc-line); border-radius: 0;
+  font-family: "Schibsted Grotesk", "Noto Sans SC", sans-serif;
+}
+.theme-fitcheck .pc-cover { border-bottom: 1px solid var(--fc-line); background: var(--fc-tile); }
+.theme-fitcheck .pc-tag { font-size: 11px; letter-spacing: .18em; color: #8a8a86; }
+.theme-fitcheck .pc-title { font-weight: 500; font-size: 18px; letter-spacing: .25em; text-transform: uppercase; }
+.theme-fitcheck .pc-desc { font-family: "Newsreader", "Noto Sans SC", Georgia, serif; font-size: 17px; line-height: 1.4; color: #333; }
+.theme-fitcheck .pc-play {
+  padding: 9px 16px; background: var(--fc-ink); color: #fff; border-radius: 0;
+  font-size: 13px; font-weight: 500;
+}
+a.theme-fitcheck:hover { border-color: var(--fc-ink); box-shadow: none; }
+a.theme-fitcheck:hover .pc-cover img { transform: scale(1.02); }
+a.theme-fitcheck:hover .pc-play { background: #333; }
+
 /* Sheepift：照游戏的纸片牧场风格（itch 页面配色 + 游戏用的 Gochi Hand 字体） */
 .theme-sheep {
   --sh-paper: #fffdf8; --sh-ink: #3a352c; --sh-green: #4f9438; --sh-deep: #3f7d3a; --sh-cream: #f6e3b3;
