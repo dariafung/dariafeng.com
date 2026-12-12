@@ -188,6 +188,45 @@ a.theme-otf:hover { border-color: #4d463a; box-shadow: inset 0 0 0 1px #6b6250, 
 a.theme-otf:hover .pc-cover img { filter: brightness(1.05) sepia(0); transform: scale(1.02); }
 a.theme-otf:hover .pc-play { background: #e13c35; }
 
+/* fitcheck：照 app 本身的样子（Schibsted Grotesk + Newsreader，黑白、直角、细灰线） */
+.theme-fitcheck {
+  --fc-ink: #111; --fc-line: #e2e2df; --fc-tile: #f0f0ee;
+  background: #fff; color: var(--fc-ink);
+  border: 1px solid var(--fc-line); border-radius: 0;
+  font-family: "Schibsted Grotesk", "Noto Sans SC", sans-serif;
+}
+.theme-fitcheck .pc-cover { border-bottom: 1px solid var(--fc-line); background: var(--fc-tile); }
+.theme-fitcheck .pc-tag { font-size: 11px; letter-spacing: .18em; color: #8a8a86; }
+.theme-fitcheck .pc-title { font-weight: 500; font-size: 18px; letter-spacing: .25em; text-transform: uppercase; }
+.theme-fitcheck .pc-desc { font-family: "Newsreader", "Noto Sans SC", Georgia, serif; font-size: 17px; line-height: 1.4; color: #333; }
+.theme-fitcheck .pc-play {
+  padding: 9px 16px; background: var(--fc-ink); color: #fff; border-radius: 0;
+  font-size: 13px; font-weight: 500;
+}
+a.theme-fitcheck:hover { border-color: var(--fc-ink); box-shadow: none; }
+a.theme-fitcheck:hover .pc-cover img { transform: scale(1.02); }
+a.theme-fitcheck:hover .pc-play { background: #333; }
+
+/* Sheepift：照游戏的纸片牧场风格（itch 页面配色 + 游戏用的 Gochi Hand 字体） */
+.theme-sheep {
+  --sh-paper: #fffdf8; --sh-ink: #3a352c; --sh-green: #4f9438; --sh-deep: #3f7d3a; --sh-cream: #f6e3b3;
+  background: var(--sh-paper); color: var(--sh-ink);
+  border: 3px solid var(--sh-cream); border-radius: 16px;
+}
+.theme-sheep .pc-cover { border-bottom: 3px dashed var(--sh-cream); }
+.theme-sheep .pc-tag { font-family: "Gochi Hand", "Noto Sans SC", cursive; font-size: 15px; letter-spacing: .02em; text-transform: none; color: #9a8c66; }
+.theme-sheep .pc-title { font-family: "Gochi Hand", "Noto Sans SC", cursive; font-weight: 400; font-size: 30px; line-height: 1.05; color: var(--sh-deep); }
+.theme-sheep .pc-desc { color: #5b5445; }
+.theme-sheep .pc-play {
+  font-family: "Gochi Hand", "Noto Sans SC", cursive; font-weight: 400; font-size: 18px;
+  padding: 4px 16px; background: var(--sh-green); color: #fff; border-radius: 999px;
+  box-shadow: 0 3px 0 #33702a; transform: rotate(-1.5deg);
+}
+a.theme-sheep { transition: transform .25s, box-shadow .25s; }
+a.theme-sheep:hover { transform: rotate(-.6deg) translateY(-2px); border-color: #ecd08a; box-shadow: 0 10px 28px rgba(79,148,56,.18); }
+a.theme-sheep:hover .pc-cover img { transform: scale(1.02); }
+a.theme-sheep:hover .pc-play { background: #5aa641; }
+
 
 /* ---------- Climbing 地图 ---------- */
 /* 钉子：户外 = 暖黄，岩馆 = 钴蓝
@@ -213,7 +252,18 @@ a.theme-otf:hover .pc-play { background: #e13c35; }
 .country.is-outdoor, .region.is-outdoor { fill: var(--fill-outdoor); }
 .country.is-gym, .region.is-gym { fill: var(--fill-gym); }
 .country.is-both, .region.is-both { fill: var(--fill-both); }
-.region { fill: none; stroke: #fff; stroke-width: .35; vector-effect: non-scaling-stroke; }
+.region { fill: transparent; stroke: none; vector-effect: non-scaling-stroke; }   /* 透明但能接住鼠标 */
+.region.has-lines { stroke: #fff; stroke-width: .35; }
+.country.is-hover, .region.is-hover { stroke: #555; stroke-width: 1.2; }
+.map-tip {
+  position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none;
+  max-width: 240px; padding: 7px 10px;
+  background: #fff; border: 1px solid #ddd; border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.08);
+  font-size: 13px; line-height: 1.4; color: #222;
+}
+.map-tip strong { display: block; font-weight: 600; }
+.map-tip .tip-sub { display: block; color: #888; font-size: 12px; }
 .pin { cursor: pointer; outline: none; }
 .pin path { stroke: rgba(0,0,0,.28); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .pin circle { fill: #fff; }

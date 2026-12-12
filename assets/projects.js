@@ -7,9 +7,24 @@
      cover:  封面图（可选），有封面就显示成大卡片
      tag:    封面下面的小标签（可选），比如 game jam 名字
      theme:  卡片配色（可选），对应 style.css 里的 .theme-xxx
+     cta:    封面卡片上按钮的字（可选），默认 Play / 去玩
    ========================================================== */
 
 window.PROJECTS = [
+  {
+    category: { en: "Apps", zh: "应用" },
+    items: [
+      {
+        title: "FITCHECK",
+        desc: { en: "Before you buy a piece of clothing, see if it suits you and what it goes with in your closet.", zh: "买衣服之前，看看它适不适合你、能和衣橱里的哪些衣服搭。" },
+        tag: "Meta AI Developer Hackathon",
+        link: "https://fitcheck-chi-eight.vercel.app",
+        cover: "assets/covers/fitcheck.gif", // 用 demo 账号录的
+        cta: { en: "Open", zh: "打开" },
+        theme: "fitcheck",
+      },
+    ],
+  },
   {
     category: { en: "Games", zh: "游戏" },
     items: [
@@ -20,6 +35,14 @@ window.PROJECTS = [
         link: "https://blizzardfan.itch.io/outside-the-frame",
         cover: "https://img.itch.zone/aW1nLzMxMDY1MzkwLmdpZg==/original/r3Agtk.gif", // itch.io 页面的封面
         theme: "otf",
+      },
+      {
+        title: "Sheepift",
+        desc: { en: "Please take care of these sheep. Do not take too much from them.", zh: "请照顾好这些羊，别从它们身上拿走太多。" },
+        tag: "GitHub Game Off 2026",
+        link: "https://blizzardfan.itch.io/sheepift",
+        cover: "https://img.itch.zone/aW1nLzMzMTMzNTQ1LmdpZg==/original/uUU%2BoP.gif", // itch.io 页面的封面
+        theme: "sheep",
       },
     ],
   },
@@ -44,7 +67,7 @@ window.PROJECTS = [
         ${p.tag ? `<span class="pc-tag">${bi(p.tag)}</span>` : ""}
         <span class="pc-title">${bi(p.title)}</span>
         <span class="pc-desc">${bi(p.desc)}</span>
-        ${p.link ? '<span class="pc-play"><span lang="en">Play</span><span lang="zh">去玩</span> ↗</span>' : ""}
+        ${p.link ? `<span class="pc-play">${bi(p.cta || { en: "Play", zh: "去玩" })} ↗</span>` : ""}
       </span>`
       : `
       <span class="pc-title">${bi(p.title)}</span>
