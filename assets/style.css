@@ -252,7 +252,18 @@ a.theme-sheep:hover .pc-play { background: #5aa641; }
 .country.is-outdoor, .region.is-outdoor { fill: var(--fill-outdoor); }
 .country.is-gym, .region.is-gym { fill: var(--fill-gym); }
 .country.is-both, .region.is-both { fill: var(--fill-both); }
-.region { fill: none; stroke: #fff; stroke-width: .35; vector-effect: non-scaling-stroke; }
+.region { fill: transparent; stroke: none; vector-effect: non-scaling-stroke; }   /* 透明但能接住鼠标 */
+.region.has-lines { stroke: #fff; stroke-width: .35; }
+.country.is-hover, .region.is-hover { stroke: #555; stroke-width: 1.2; }
+.map-tip {
+  position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none;
+  max-width: 240px; padding: 7px 10px;
+  background: #fff; border: 1px solid #ddd; border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.08);
+  font-size: 13px; line-height: 1.4; color: #222;
+}
+.map-tip strong { display: block; font-weight: 600; }
+.map-tip .tip-sub { display: block; color: #888; font-size: 12px; }
 .pin { cursor: pointer; outline: none; }
 .pin path { stroke: rgba(0,0,0,.28); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .pin circle { fill: #fff; }
