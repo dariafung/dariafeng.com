@@ -188,6 +188,26 @@ a.theme-otf:hover { border-color: #4d463a; box-shadow: inset 0 0 0 1px #6b6250, 
 a.theme-otf:hover .pc-cover img { filter: brightness(1.05) sepia(0); transform: scale(1.02); }
 a.theme-otf:hover .pc-play { background: #e13c35; }
 
+/* Sheepift：照游戏的纸片牧场风格（itch 页面配色 + 游戏用的 Gochi Hand 字体） */
+.theme-sheep {
+  --sh-paper: #fffdf8; --sh-ink: #3a352c; --sh-green: #4f9438; --sh-deep: #3f7d3a; --sh-cream: #f6e3b3;
+  background: var(--sh-paper); color: var(--sh-ink);
+  border: 3px solid var(--sh-cream); border-radius: 16px;
+}
+.theme-sheep .pc-cover { border-bottom: 3px dashed var(--sh-cream); }
+.theme-sheep .pc-tag { font-family: "Gochi Hand", "Noto Sans SC", cursive; font-size: 15px; letter-spacing: .02em; text-transform: none; color: #9a8c66; }
+.theme-sheep .pc-title { font-family: "Gochi Hand", "Noto Sans SC", cursive; font-weight: 400; font-size: 30px; line-height: 1.05; color: var(--sh-deep); }
+.theme-sheep .pc-desc { color: #5b5445; }
+.theme-sheep .pc-play {
+  font-family: "Gochi Hand", "Noto Sans SC", cursive; font-weight: 400; font-size: 18px;
+  padding: 4px 16px; background: var(--sh-green); color: #fff; border-radius: 999px;
+  box-shadow: 0 3px 0 #33702a; transform: rotate(-1.5deg);
+}
+a.theme-sheep { transition: transform .25s, box-shadow .25s; }
+a.theme-sheep:hover { transform: rotate(-.6deg) translateY(-2px); border-color: #ecd08a; box-shadow: 0 10px 28px rgba(79,148,56,.18); }
+a.theme-sheep:hover .pc-cover img { transform: scale(1.02); }
+a.theme-sheep:hover .pc-play { background: #5aa641; }
+
 
 /* ---------- Climbing 地图 ---------- */
 /* 钉子：户外 = 暖黄，岩馆 = 钴蓝

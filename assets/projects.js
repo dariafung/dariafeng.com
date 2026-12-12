@@ -21,6 +21,14 @@ window.PROJECTS = [
         cover: "https://img.itch.zone/aW1nLzMxMDY1MzkwLmdpZg==/original/r3Agtk.gif", // itch.io 页面的封面
         theme: "otf",
       },
+      {
+        title: "Sheepift",
+        desc: { en: "Please take care of these sheep. Do not take too much from them.", zh: "请照顾好这些羊，别从它们身上拿走太多。" },
+        tag: "GitHub Game Off 2026",
+        link: "https://blizzardfan.itch.io/sheepift",
+        cover: "https://img.itch.zone/aW1nLzMzMTMzNTQ1LmdpZg==/original/uUU%2BoP.gif", // itch.io 页面的封面
+        theme: "sheep",
+      },
     ],
   },
 ];
