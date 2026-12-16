@@ -1,7 +1,7 @@
 /* ==========================================================
    Climbing：世界地图 + 钉子
    - 去过的地方自动涂色：有州/省数据的国家（美、中、加、澳、巴西、印度、印尼、俄、南非）按州/省涂，其他按国家涂
-   - 点钉子弹出照片 / 视频
+   - 点钉子弹出名字、类型和地区
    数据在 assets/climbing.js
    地图库（d3、世界地图数据）只在第一次打开 Climbing 时才加载
    国界用 Natural Earth 1:10m 的中国立场版（台湾算在中国内），精简后放在 assets/geo/countries.json
@@ -350,24 +350,13 @@
     });
   }
 
-  /* ---------- 弹窗：照片 / 视频 ---------- */
-  function mediaHTML(m) {
-    const cap = m.caption ? `<figcaption>${bi(m.caption)}</figcaption>` : "";
-    if (m.type === "video") return `<figure><video src="${esc(m.src)}" controls preload="metadata" playsinline></video>${cap}</figure>`;
-    if (m.type === "embed") return `<figure class="embed"><iframe src="${esc(m.src)}" allowfullscreen loading="lazy" title="Video"></iframe>${cap}</figure>`;
-    return `<figure><img src="${esc(m.src)}" alt="${esc(pick(m.caption, "en"))}" loading="lazy">${cap}</figure>`;
-  }
-
+  /* ---------- 弹窗：地点信息 ---------- */
   function openSpot(s) {
-    const media = s.media || [];
     dialog.innerHTML = `
       <button type="button" class="spot-close" aria-label="Close">✕</button>
       <p class="spot-meta">${bi(TYPE[s.type] || TYPE.outdoor)}${where(s)}</p>
       <h3>${bi(s.name)}</h3>
-      ${s.note ? `<p class="spot-note">${bi(s.note)}</p>` : ""}
-      ${media.length
-        ? `<div class="spot-media">${media.map(mediaHTML).join("")}</div>`
-        : `<p class="spot-empty"><span lang="en">No photos yet.</span><span lang="zh">还没有照片。</span></p>`}`;
+      ${s.note ? `<p class="spot-note">${bi(s.note)}</p>` : ""}`;
     dialog.querySelector(".spot-close").addEventListener("click", () => dialog.close());
     if (!dialog.open) dialog.showModal();
   }
@@ -390,7 +379,7 @@
     });
     if (!dialog.open) dialog.showModal();
   }
-  // 点弹窗外面关闭；关闭时停掉视频
+  // 点弹窗外面关闭
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener("close", () => { dialog.innerHTML = ""; });
 

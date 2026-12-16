@@ -326,11 +326,6 @@ a.theme-sheep:hover .pc-play { background: #5aa641; }
 .spot-meta { font-size: 13px; color: #888; }
 .spot-dialog h3 { font-size: 24px; font-weight: 600; margin: 4px 0 12px; }
 .spot-note { margin-bottom: 16px; }
-.spot-empty { color: #999; }
-.spot-media { display: grid; gap: 16px; }
-.spot-media img, .spot-media video { width: 100%; border-radius: 6px; display: block; }
-.spot-media .embed iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; }
-.spot-media figcaption { font-size: 13px; color: #888; margin-top: 6px; }
 
 @media (max-width: 640px) {
   .top { flex-wrap: wrap; gap: 8px 16px; }
