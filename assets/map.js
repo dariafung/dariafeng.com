@@ -15,7 +15,6 @@
 
   const panel = document.querySelector('[data-tab="climbing"]');
   const box = document.getElementById("climbMap");
-  const listEl = document.getElementById("climbList");
   const dialog = document.getElementById("spotDialog");
 
   const SPOTS = window.CLIMBS || [];
@@ -323,30 +322,6 @@
       if (b.dataset.z === "in") zoom.scaleBy(t, 1.8);
       else if (b.dataset.z === "out") zoom.scaleBy(t, 1 / 1.8);
       else zoom.transform(t, d3.zoomIdentity);
-    });
-
-    function focusSpot(s) {
-      const k = 6;
-      svg.transition().duration(900)
-        .call(zoom.transform, d3.zoomIdentity.translate(W / 2 - s.x * k, H / 2 - s.y * k).scale(k));
-    }
-
-    /* ---------- 列表 ---------- */
-    document.getElementById("climbCount").textContent = SPOTS.length;
-
-    listEl.innerHTML = SPOTS.map((s, i) => `
-      <li><button type="button" data-i="${i}">
-        <span class="cl-dot cl-${s.type === "gym" ? "gym" : "outdoor"}" aria-hidden="true"></span>
-        <span class="cl-name">${bi(s.name)}</span>
-        <span class="cl-meta">${bi(TYPE[s.type] || TYPE.outdoor)}${where(s)}</span>
-      </button></li>`).join("");
-    listEl.addEventListener("click", (e) => {
-      const b = e.target.closest("button[data-i]");
-      if (!b) return;
-      const s = SPOTS[+b.dataset.i];
-      box.scrollIntoView({ behavior: "smooth", block: "center" });
-      focusSpot(s);
-      setTimeout(() => openSpot(s), 950);
     });
   }
 

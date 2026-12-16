@@ -302,16 +302,6 @@ a.theme-sheep:hover .pc-play { background: #5aa641; }
 .sw-both { background: var(--fill-both); }
 .legend-sep { width: 1px; height: 12px; background: #ddd; }
 
-.climb-details { margin-top: 24px; }
-.climb-details summary { cursor: pointer; font-size: 14px; color: #555; padding: 6px 0; }
-.climb-details summary:hover { color: #111; }
-.climb-list { list-style: none; padding: 0 !important; margin-top: 8px; border-top: 1px solid #eee; }
-.climb-list button {
-  width: 100%; text-align: left;
-  display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center;
-  padding: 12px 0; border-bottom: 1px solid #eee;
-}
-.climb-list button:hover .cl-name { text-decoration: underline; text-underline-offset: 3px; }
 .cl-meta { font-size: 13px; color: #888; }
 
 .spot-dialog {
@@ -335,8 +325,7 @@ a.theme-sheep:hover .pc-play { background: #5aa641; }
   .blog-panel.is-open { transform: none; }
   .climb-map { height: auto; min-height: 0; aspect-ratio: 2 / 1; }
   .page-wide { padding-top: 100px; } /* 手机上 header 有两行 */
-  /* 攀岩列表：地点信息换到名字下面 */
-  .climb-list button { grid-template-columns: auto 1fr; row-gap: 2px; }
+  /* 重叠钉子的列表：类型换到名字下面 */
   .cl-meta { grid-column: 2; }
   .map-hint .desk { display: none; }
 }
