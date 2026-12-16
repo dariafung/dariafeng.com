@@ -42,9 +42,6 @@
     try { return (code && zhNames && zhNames.of(code)) || c.properties.name; } catch (e) { return c.properties.name; }
   };
 
-  // 常去的岩馆显示 “Home gym”，其他显示日期
-  const when = (s) => (s.home ? " · Home gym" : s.date ? " · " + esc(s.date) : "");
-
   /* ---------- 只在 Climbing 可见时加载 ---------- */
   let started = false;
   const visible = () => panel.classList.contains("is-active");
@@ -337,13 +334,11 @@
     /* ---------- 列表 ---------- */
     document.getElementById("climbCount").textContent = SPOTS.length;
 
-    // Home gym 排最前，其余按日期从新到旧
-    const byDate = [...SPOTS].sort((a, b) => (b.home ? 1 : 0) - (a.home ? 1 : 0) || String(b.date || "").localeCompare(String(a.date || "")));
-    listEl.innerHTML = byDate.map((s, i) => `
-      <li><button type="button" data-i="${SPOTS.indexOf(s)}">
+    listEl.innerHTML = SPOTS.map((s, i) => `
+      <li><button type="button" data-i="${i}">
         <span class="cl-dot cl-${s.type === "gym" ? "gym" : "outdoor"}" aria-hidden="true"></span>
         <span class="cl-name">${bi(s.name)}</span>
-        <span class="cl-meta">${bi(TYPE[s.type] || TYPE.outdoor)}${where(s)}${when(s)}</span>
+        <span class="cl-meta">${bi(TYPE[s.type] || TYPE.outdoor)}${where(s)}</span>
       </button></li>`).join("");
     listEl.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-i]");
@@ -367,7 +362,7 @@
     const media = s.media || [];
     dialog.innerHTML = `
       <button type="button" class="spot-close" aria-label="Close">✕</button>
-      <p class="spot-meta">${bi(TYPE[s.type] || TYPE.outdoor)}${where(s)}${when(s)}</p>
+      <p class="spot-meta">${bi(TYPE[s.type] || TYPE.outdoor)}${where(s)}</p>
       <h3>${bi(s.name)}</h3>
       ${s.note ? `<p class="spot-note">${bi(s.note)}</p>` : ""}
       ${media.length
@@ -386,7 +381,7 @@
         <li><button type="button" data-i="${i}">
           <span class="cl-dot cl-${s.type === "gym" ? "gym" : "outdoor"}" aria-hidden="true"></span>
           <span class="cl-name">${bi(s.name)}</span>
-          <span class="cl-meta">${bi(TYPE[s.type] || TYPE.outdoor)}${when(s)}</span>
+          <span class="cl-meta">${bi(TYPE[s.type] || TYPE.outdoor)}</span>
         </button></li>`).join("")}</ul>`;
     dialog.querySelector(".spot-close").addEventListener("click", () => dialog.close());
     dialog.querySelector(".cluster-list").addEventListener("click", (e) => {
