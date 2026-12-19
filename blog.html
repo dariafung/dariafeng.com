@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Blog · Daria Feng</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body class="on-dark">
+    <header class="top"><a href="./">← Home</a></header>
+    <main>
+      <section class="tab blog is-active" data-tab="blog">
+        <h1 class="sr-only"><span lang="en">Blog</span><span lang="zh">博客</span></h1>
+        <canvas id="constellation" aria-hidden="true"></canvas>
+        <nav id="blogLabels" class="blog-labels" aria-label="Tags"></nav>
+        <div id="blogTip" class="blog-tip" hidden></div>
+        <aside id="blogPanel" class="blog-panel" aria-live="polite"></aside>
+        <article id="blogPost" class="blog-post" hidden></article>
+      </section>
+    </main>
+    <script>
+      if (!location.hash) history.replaceState(null, "", "#blog");
+    </script>
+    <script src="assets/posts.js"></script>
+    <script src="assets/blog.js"></script>
+  </body>
+</html>

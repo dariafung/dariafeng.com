@@ -1,89 +1,123 @@
 <!doctype html>
-<html lang="en" data-lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Daria Feng</title>
-  <meta name="description" content="Daria Feng — student. Blog, projects, climbing.">
-  <meta name="theme-color" content="#3f7fcf">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='8' fill='%23545b58'/><text x='50' y='66' font-size='44' text-anchor='middle' fill='%23d8bd7f' font-family='Arial,sans-serif' font-weight='600'>DF</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Gochi+Hand&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&family=Noto+Sans+SC:wght@400;500&family=Schibsted+Grotesk:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-  <!-- 每次更新网站时改一下 ?v= 后面的版本号，访客就会拿到新文件，不会用缓存里的旧版 -->
-  <link rel="stylesheet" href="assets/style.css?v=20261216d">
-  <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-                   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
-  </script>
-</head>
-<body>
-  <header class="top">
-    <a href="#home" class="logo">Daria Feng</a>
-    <nav class="tabs" aria-label="Sections">
-      <a href="#home" data-tab-link="home"><span lang="en">Home</span><span lang="zh">首页</span></a>
-      <a href="#blog" data-tab-link="blog"><span lang="en">Blog</span><span lang="zh">博客</span></a>
-      <a href="#projects" data-tab-link="projects"><span lang="en">Projects</span><span lang="zh">项目</span></a>
-      <a href="#climbing" data-tab-link="climbing"><span lang="en">Climbing</span><span lang="zh">攀岩</span></a>
-    </nav>
-    <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">
-      <span data-l="en">EN</span> / <span data-l="zh">中</span>
-    </button>
-  </header>
-
-  <main>
-    <!-- ========== Home：可旋转的 3D 盒子 ========== -->
-    <section class="tab home" data-tab="home">
-      <canvas id="stage" aria-label="A heavy black cube floating in the sky — drag to rotate"></canvas>
-
-      <h1 class="sr-only">Daria Feng</h1>
-
-      <p class="hint"><span lang="en">Drag to rotate</span><span lang="zh">拖动旋转</span></p>
-    </section>
-
-    <!-- ========== Blog ========== -->
-    <section class="tab blog" data-tab="blog">
-      <h1 class="sr-only"><span lang="en">Blog</span><span lang="zh">博客</span></h1>
-      <canvas id="constellation" aria-hidden="true"></canvas>
-      <nav id="blogLabels" class="blog-labels" aria-label="Tags"></nav>
-      <div id="blogTip" class="blog-tip" hidden></div>
-      <aside id="blogPanel" class="blog-panel" aria-live="polite"></aside>
-      <article id="blogPost" class="blog-post" hidden></article>
-    </section>
-
-    <!-- ========== Projects：内容在 assets/projects.js ========== -->
-    <section class="tab page page-wide projects" data-tab="projects">
-      <h1 class="sr-only"><span lang="en">Projects</span><span lang="zh">项目</span></h1>
-      <div id="projectGroups"></div>
-    </section>
-
-    <!-- ========== Climbing ========== -->
-    <section class="tab page page-wide" data-tab="climbing">
-      <h1 class="sr-only"><span lang="en">Climbing</span><span lang="zh">攀岩</span></h1>
-      <!-- 世界地图：数据在 assets/climbing.js -->
-      <div class="climb-map" id="climbMap">
-        <p class="map-msg"><span lang="en">Loading map…</span><span lang="zh">地图加载中……</span></p>
-      </div>
-      <div class="map-legend">
-        <span><i class="cl-dot cl-outdoor"></i><span lang="en">Outdoor</span><span lang="zh">户外</span></span>
-        <span><i class="cl-dot cl-gym"></i><span lang="en">Gym</span><span lang="zh">岩馆</span></span>
-        <i class="legend-sep" aria-hidden="true"></i>
-        <span><i class="cl-swatch sw-outdoor"></i><span lang="en">Outdoor only</span><span lang="zh">只爬过户外</span></span>
-        <span><i class="cl-swatch sw-gym"></i><span lang="en">Gym only</span><span lang="zh">只去过岩馆</span></span>
-        <span><i class="cl-swatch sw-both"></i><span lang="en">Both</span><span lang="zh">都有</span></span>
-        <span class="map-hint"><span class="desk"><span lang="en">Drag to move · Ctrl + scroll to zoom</span><span lang="zh">拖动平移 · 按住 Ctrl 滚动缩放</span></span><span class="touch"><span lang="en">Pinch to zoom</span><span lang="zh">双指缩放</span></span></span>
-      </div>
-
-      <dialog class="spot-dialog" id="spotDialog"></dialog>
-    </section>
-  </main>
-
-  <script src="assets/posts.js?v=20260924a"></script>
-  <script src="assets/main.js?v=20260924a"></script>
-  <script src="assets/blog.js?v=20260924a"></script>
-  <script src="assets/projects.js?v=20261212c"></script>
-  <script src="assets/climbing.js?v=20261216c"></script>
-  <script src="assets/map.js?v=20261216d"></script>
-  <script type="module" src="assets/box.js?v=20261212c"></script>
-</body>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Daria Feng</title>
+    <link rel="icon" href="data:," />
+    <meta name="description" content="Daria Feng — projects, fun facts and places I’ve climbed." />
+    <link rel="stylesheet" href="assets/wall.css" />
+  </head>
+  <body>
+    <div class="wall lib" data-color="graphite">
+      <div class="grid"></div>
+      <nav>
+        <a class="tab" style="--x: 22%" href="details.html#sheepift"
+          ><span>Projects</span><i class="pin"></i></a
+        ><button class="tab" style="--x: 50%"><span>Fun facts</span><i class="pin"></i></button
+        ><a class="tab" style="--x: 78%" href="map.html"><span>Climbing</span><i class="pin"></i></a>
+      </nav>
+      <main>
+        <section class="panel" id="projects">
+          <a class="stack" href="details.html#sheepift" aria-label="Projects, starting with Sheepift"
+            ><span>Projects ↗</span></a
+          >
+          <div class="photos" aria-hidden="true">
+            <span class="card"><img alt="" src="assets/home/sheepift.png" /><b>Sheepift</b></span
+            ><span class="card"><img alt="" src="assets/home/fitcheck.png" /><b>FITCHECK</b></span
+            ><span class="card"><img alt="" src="assets/home/otf.png" /><b>Outside The Frame</b></span>
+          </div>
+        </section>
+        <section class="panel" id="about">
+          <div class="box reading">
+            <div class="rack"></div>
+            <div class="deck"></div>
+            <div class="paper" aria-live="polite">
+              I’ve read three different versions of Fabre’s <em>Souvenirs entomologiques</em>.
+            </div>
+            <button class="pocket">Draw a fact ↑</button>
+          </div>
+        </section>
+        <section class="panel" id="climbing">
+          <a class="shoe f" href="map.html" aria-label="Climbing map"
+            ><svg viewBox="0 0 100 100" aria-hidden="true" class="strap">
+              <defs>
+                <linearGradient id="ribBack" x1="0" x2=".15" y1="0" y2="1">
+                  <stop stop-color="#141516" />
+                  <stop offset=".28" stop-color="#464541" />
+                  <stop offset=".58" stop-color="#262727" />
+                  <stop offset=".85" stop-color="#555451" />
+                  <stop offset="1" stop-color="#131415" />
+                </linearGradient>
+                <linearGradient id="rib" x1=".24" y1="0" x2=".7" y2="1">
+                  <stop stop-color="#151515" />
+                  <stop offset=".17" stop-color="#242526" />
+                  <stop offset=".33" stop-color="#484746" />
+                  <stop offset=".44" stop-color="#565451" />
+                  <stop offset=".6" stop-color="#343332" />
+                  <stop offset=".91" stop-color="#232325" />
+                  <stop offset="1" stop-color="#111213" />
+                </linearGradient>
+                <pattern
+                  id="weave"
+                  patternUnits="userSpaceOnUse"
+                  width=".68"
+                  height=".56"
+                  patternTransform="rotate(9)"
+                >
+                  <path d="M0 .1H.68" stroke="#eeede8" stroke-width=".11" />
+                  <path d="M.1 0V.56" stroke="#070707" stroke-width=".16" />
+                </pattern>
+                <path
+                  id="leftRibbon"
+                  d="M48 .1 C47.9 5 45.7 8 44.6 12 C43.8 15 43.9 15.2 42.2 16.7 Q40.1 18.3 42.9 20.5 L45.1 21 C43.5 18.7 45.4 17.8 46 16.2 C46.8 13.8 46.7 12.8 48.1 9.2 C49.6 5.8 51 2.1 50.8 .3Z"
+                />
+                <path
+                  id="rightRibbon"
+                  d="M49 -.6 C49.6 6 50.2 10 52.1 15.6 C53.7 20.3 55.1 22.6 54.6 25 Q53.9 28.1 57 28.4 L58.1 27.9 C56 26.3 58.3 24.5 56.9 20.7 C54.2 13.8 52.4 7.9 52.4 2.1 L51.8 -.7Z"
+                />
+              </defs>
+              <g stroke="none">
+                <use href="#leftRibbon" fill="url(#ribBack)" />
+                <use href="#leftRibbon" fill="url(#weave)" opacity=".48" />
+                <use href="#rightRibbon" fill="url(#rib)" />
+                <use href="#rightRibbon" fill="url(#weave)" opacity=".45" />
+              </g>
+              <path
+                d="M48.9 2 C47 9 45 11 44.4 15 Q44 16.2 42.1 18 M51.6 3 C52 10 55 17 56.2 21 Q57 23 56.5 25"
+                stroke="#fff"
+                stroke-opacity=".45"
+                stroke-width=".28"
+                stroke-dasharray=".55 .58"
+              /></svg
+            ><img
+              alt=""
+              style="--w: 56%; --x: 43%; --y: 19%; --ax: 81%; --ay: 5%; --angle: -29deg"
+              src="assets/home/pose5.webp" /><img
+              alt=""
+              style="--w: 58%; --x: 56%; --y: 27%; --ax: 21%; --ay: 5%; --angle: 29deg"
+              src="assets/home/pose3.webp"
+          /></a>
+        </section>
+      </main>
+      <h1 aria-label="Daria Feng">
+        <svg viewBox="0 0 1000 228" aria-hidden="true">
+          <text x="-10" y="180" font-size="250" textLength="1008" lengthAdjust="spacingAndGlyphs">
+            Daria Feng
+          </text>
+        </svg>
+      </h1>
+      <footer>
+        <a href="https://github.com/dariafung" target="_blank" rel="noopener">GitHub ↗</a
+        ><a href="https://dariafeng.itch.io" target="_blank" rel="noopener">itch.io ↗</a
+        ><a
+          href="https://app.kayaclimb.com/share/profile?id=285168&amp;childId=null&amp;suid=285168"
+          target="_blank"
+          rel="noopener"
+          >KAYA ↗</a
+        ><button class="ctrl" aria-label="Pause">Ⅱ</button>
+      </footer>
+    </div>
+    <script src="assets/wall.js"></script>
+  </body>
 </html>
