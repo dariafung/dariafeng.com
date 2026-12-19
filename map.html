@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-palette="mist">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Climbing · Daria Feng</title>
+    <meta name="description" content="Daria Feng — student. Projects, climbing." />
+    <meta name="theme-color" content="#f6f5f1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='8' fill='%23545b58'/><text x='50' y='66' font-size='44' text-anchor='middle' fill='%23d8bd7f' font-family='Arial,sans-serif' font-weight='600'>DF</text></svg>"
+    />
+
+    <link rel="stylesheet" href="assets/climb.css" />
+  </head>
+  <body class="wd">
+    <div class="top">
+      <a class="to-home wd-label" href="./"><i aria-hidden="true"></i><span lang="en">Home</span></a>
+      <a class="brand" href="./">Daria Feng</a>
+    </div>
+
+    <main>
+      <section class="tab climb" data-tab="climbing">
+        <div class="map-sheet">
+          <div class="sheet-paper" aria-hidden="true"><i class="wd-paper"></i></div>
+          <div class="sheet-head">
+            <h1><span lang="en">Places I've climbed.</span></h1>
+            <p class="map-hint">
+              <span class="desk"><span lang="en">Drag to move · Ctrl / ⌘ + scroll to zoom</span></span
+              ><span class="touch"><span lang="en">Pinch to zoom</span></span>
+            </p>
+            <div id="mapCtrl"></div>
+            <!-- 加减、复位按钮由 map.js 放进来 -->
+          </div>
+          <div class="map-frame">
+            <!-- 世界地图：数据在 assets/climbing.js?v=20261219 -->
+            <div class="climb-map" id="climbMap">
+              <p class="map-msg"><span lang="en">Loading map…</span></p>
+            </div>
+            <div class="map-legend" id="mapLegend">
+              <div>
+                <h2><span lang="en">Places</span></h2>
+                <p><i class="cl-dot cl-outdoor"></i><span lang="en">Outdoor</span></p>
+                <p><i class="cl-dot cl-gym"></i><span lang="en">Gym</span></p>
+              </div>
+              <div>
+                <h2><span lang="en">Areas</span></h2>
+                <p><i class="cl-swatch sw-outdoor"></i><span lang="en">Outdoor only</span></p>
+                <p><i class="cl-swatch sw-gym"></i><span lang="en">Gym only</span></p>
+                <p><i class="cl-swatch sw-both"></i><span lang="en">Both</span></p>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-grain" aria-hidden="true"></div>
+          <div class="sheet-folds" aria-hidden="true"></div>
+          <i class="wd-pin p-tl" aria-hidden="true"></i><i class="wd-pin p-tr" aria-hidden="true"></i
+          ><i class="wd-pin p-bl" aria-hidden="true"></i><i class="wd-pin p-br" aria-hidden="true"></i>
+        </div>
+
+        <dialog class="spot-dialog wd-paper" id="spotDialog"></dialog>
+      </section>
+    </main>
+    <script>
+      document.body.dataset.page = "climbing";
+      document.querySelector(".climb").classList.add("is-active");
+      window.localize = (scope = document) =>
+        scope.querySelectorAll("[data-label-en]").forEach((el) => {
+          el.setAttribute("aria-label", el.dataset.labelEn);
+          if (el.hasAttribute("title")) el.title = el.dataset.labelEn;
+        });
+      window.localize();
+    </script>
+    <script src="assets/climbing.js?v=20261219"></script>
+    <script src="assets/climb-map.js?v=20261219"></script>
+  </body>
+</html>

@@ -24,7 +24,7 @@ window.CLIMBS = [
   // ---- 北京 ----（位置是大概的，确认分店后再改）
   { name: "CAMP4", type: "gym", lat: 39.9365, lng: 116.4540 },
   { name: "Bloc1", type: "gym", lat: 39.9150, lng: 116.4300 },
-  { name: "岩时", type: "gym", lat: 39.8930, lng: 116.4760 },        // 大望路店：西大望路27号院
+  { name: "Yanshi", type: "gym", lat: 39.8930, lng: 116.4760 },        // 大望路店：西大望路27号院
 
   // ---- 户外 ----
   { name: "Winona Ice Park", type: "outdoor", lat: 44.0343, lng: -91.6392 }, // Sugar Loaf, Winona MN

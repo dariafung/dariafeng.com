@@ -1,0 +1,1235 @@
+:root {
+  --fg: #111;
+  --bg: #fff;
+  --muted: #666; /* 次要文字：白底上看得清 */
+  --line: #e5e5e5; /* 细线、边框 */
+  --gold: #b8944a; /* 盒子烫金字的颜色，压深一点放在白底上 */
+  --page-x: clamp(16px, 4vw, 40px); /* 所有页面的左右边距 */
+  --radius: 12px;
+  --f: "Inter", "Noto Sans SC", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: var(--f);
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+/* 用键盘（Tab 键）选中时的外框 */
+:focus-visible {
+  outline: 2px solid #8a6a24;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+body.on-dark :focus-visible {
+  outline-color: #fff;
+}
+
+/* 语言切换：只显示当前语言 */
+html[data-lang="en"] [lang="zh"],
+html[data-lang="zh"] [lang="en"] {
+  display: none !important;
+}
+
+/* ---------- 回首页、切换语言（没有页眉） ---------- */
+.top {
+  position: absolute;
+  top: 20px;
+  left: var(--page-x);
+  right: var(--page-x);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  font-size: 14px;
+}
+.top > * {
+  pointer-events: auto;
+}
+.to-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.to-home i {
+  width: 14px;
+  height: 2px;
+  position: relative;
+  background: currentColor;
+  rotate: 180deg;
+}
+.to-home i::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  rotate: 45deg;
+}
+/* 箭头和换页方向一致：首页在 Climbing 的右边 */
+[data-page="climbing"] .to-home {
+  flex-direction: row-reverse;
+}
+[data-page="climbing"] .to-home i {
+  rotate: 0deg;
+}
+:is([data-page="home"], [data-page="detail"]) .to-home {
+  display: none;
+}
+
+/* ---------- Tabs ---------- */
+.tab {
+  display: none;
+}
+.tab.is-active {
+  display: block;
+}
+
+/* ==========================================================
+   三页共用：同一面洞洞板、同一盏灯、同一种纸。图片和本文件放在同一个文件夹。
+   .wd-paper 纸   .wd-pin 夹子   .wd-plate 挂牌   .wd-label 小标签
+   板面 board.webp，孔 slots.svg（一格 56px，中间一列正好在页面正中）
+   ========================================================== */
+:root {
+  --pitch: 56px; /* 同一列孔的间距；相邻两列错开半格 */
+  --wood-base: #d5b592;
+  --wd-ink: #2b2118; /* 木板上的字 */
+  --wd-ink-2: #5a4532; /* 木板上的次要字 */
+  --paper: #faf7ef;
+  --paper-ink: #26221c;
+  --paper-ink-2: #625d54;
+  /* 灯在左上，影子一律朝右下：近处实、远处虚 */
+  --sh: 58, 34, 12;
+  --sh-flat:
+    0 0 1px rgba(var(--sh), 0.35), 1px 1px 1px rgba(var(--sh), 0.22), 2px 4px 6px rgba(var(--sh), 0.2),
+    5px 9px 18px rgba(var(--sh), 0.14);
+  --sh-raised:
+    0 0 1px rgba(var(--sh), 0.25), 3px 5px 6px rgba(var(--sh), 0.14),
+    9px 16px 22px rgba(var(--sh), 0.22), 18px 32px 48px rgba(var(--sh), 0.18);
+  --sh-board:
+    0 0 1px rgba(var(--sh), 0.5), 2px 3px 2px rgba(var(--sh), 0.32), 5px 9px 12px rgba(var(--sh), 0.26),
+    14px 24px 40px rgba(var(--sh), 0.22);
+  --ds-flat: drop-shadow(1px 1px 1px rgba(var(--sh), 0.28))
+    drop-shadow(3px 6px 7px rgba(var(--sh), 0.22));
+  --ds-board: drop-shadow(2px 3px 2px rgba(var(--sh), 0.35))
+    drop-shadow(8px 14px 18px rgba(var(--sh), 0.28));
+  --light:
+    radial-gradient(ellipse 88% 105% at 7% 2%, #fff8e84f, transparent 78%),
+    linear-gradient(113deg, #ffeedc0f 40%, #78441b12 82%, #58311621);
+  --rim: clamp(18px, 2vw, 34px);
+  --wall: #f6f5f1;
+  --accent: #c84122;
+}
+body.wd {
+  color: var(--wd-ink);
+  background: var(--wall);
+}
+/* 板角的两张小标签，跟着页面滚走 */
+.wd .top {
+  top: calc(80px - var(--up));
+  left: calc(var(--rim) + 40px);
+  right: calc(var(--rim) + 40px);
+}
+.wd .top > * {
+  color: var(--paper-ink);
+}
+.wd .top > :hover {
+  color: var(--accent);
+}
+body.wd :focus-visible {
+  outline-color: var(--wd-ink);
+}
+@media (max-width: 640px) {
+  :root {
+    --rim: 9px;
+  }
+  .wd .top {
+    top: calc(108px - var(--up));
+    left: 38px;
+    right: 38px;
+  }
+}
+
+/* ---------- 纸 ---------- */
+.wd-paper {
+  position: relative;
+  isolation: isolate;
+  color: var(--paper-ink);
+  background: var(--paper) url("paper.webp") 0 0 / 300px;
+  border-radius: 1.5px;
+  box-shadow: var(--sh-flat);
+}
+/* 左上受光、右下稍暗，纸才不会像一块白色色块 */
+.wd-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0) 38%,
+    rgba(120, 84, 40, 0.07)
+  );
+}
+
+/* ---------- 夹子：插在板孔里，夹住纸的上边。left 是夹子中线，top 是纸的上边 ---------- */
+.wd-pin {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 2;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* 整张纸一起靠向最近的孔，夹口始终咬住纸边。 */
+:is(.map-sheet, .work, .d-main, .d-note):has(> .wd-pin) {
+  translate: 0 var(--peg-y, 0px);
+}
+
+/* ==========================================================
+   Climbing：一张印刷的世界地图，钉在木板上
+   木板、影子、图钉等共用件在 assets/wood/wood.css
+   纸纹和折痕是固定在纸面上的单独一层，缩放地图时不跟着放大
+   ========================================================== */
+:root {
+  --ink: #35291d;
+  --ink-soft: #675743;
+  /* 钉子头 */
+  --outdoor: #e2a01f;
+  --gym: #2f5fae;
+  /* 印刷色：海、陆地、边界、涂色 */
+  --sea: #d9e0d6;
+  --land: #f7efdd;
+  --border: #b5a587;
+  --fill-outdoor: #e3a849;
+  --fill-gym: #7ea2cd;
+  --fill-both: #6f9560;
+}
+
+.climb {
+  --m: 28px; /* 纸的白边 */
+  min-height: calc(100svh + var(--up));
+  padding: 130px calc(var(--page-x) + var(--rim)) 68px;
+}
+.climb.is-active {
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- 纸 ---------- */
+.map-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* 尽量大，但四周要露出木板，高度不超过一屏 */
+  width: min(100%, calc((100svh + var(--up) - 198px) * 1.72));
+  width: round(down, min(100%, calc((100svh + var(--up) - 198px) * 1.72)), 56px);
+  min-width: min(100%, 640px);
+  aspect-ratio: 1.72;
+  padding: 0 var(--m) var(--m);
+  color: var(--ink);
+}
+.sheet-paper {
+  position: absolute;
+  inset: 0;
+  filter: var(--ds-flat);
+}
+.sheet-paper .wd-paper {
+  position: absolute;
+  inset: 0;
+  box-shadow: none;
+  clip-path: polygon(
+    1px 1px,
+    2.4% 0.2px,
+    5.7% 0.2px,
+    7.9% 0.6px,
+    12.6% 1.2px,
+    15.3% 0.3px,
+    17.7% 0.4px,
+    19.9% 0.2px,
+    22.9% 1.4px,
+    27.1% 1.2px,
+    30% 0.3px,
+    32% 0.9px,
+    35.8% 1.3px,
+    39% 0.1px,
+    41.4% 1px,
+    44.1% 0.3px,
+    47% 0.1px,
+    50.9% 1.3px,
+    53% 0.5px,
+    56.7% 0.9px,
+    59.6% 1.3px,
+    61.8% 0.6px,
+    64.9% 0.6px,
+    66.9% 0.5px,
+    71.2% 0.1px,
+    72.6% 0.9px,
+    76% 0.8px,
+    79.4% 0.5px,
+    83.4% 0.3px,
+    85.1% 0.3px,
+    88.5% 0.4px,
+    90.9% 1.1px,
+    93.7% 0.8px,
+    97.9% 0.2px,
+    calc(100% - 1px) 0,
+    calc(100% - 0.1px) 2.4%,
+    calc(100% - 1.1px) 6.1%,
+    calc(100% - 0.4px) 8.5%,
+    calc(100% - 0.3px) 11.7%,
+    calc(100% - 0.1px) 15.1%,
+    calc(100% - 1.3px) 18.6%,
+    calc(100% - 1.1px) 21.5%,
+    calc(100% - 0px) 23.1%,
+    calc(100% - 1.4px) 27%,
+    calc(100% - 0.6px) 30.3%,
+    calc(100% - 0.9px) 33%,
+    calc(100% - 0.4px) 34.7%,
+    calc(100% - 0.7px) 37.5%,
+    calc(100% - 0.6px) 42.1%,
+    calc(100% - 0.5px) 43.1%,
+    calc(100% - 0.1px) 46.4%,
+    calc(100% - 1.2px) 49.7%,
+    calc(100% - 0.4px) 52.1%,
+    calc(100% - 1.5px) 55.7%,
+    calc(100% - 0.3px) 57.9%,
+    calc(100% - 0.1px) 61.1%,
+    calc(100% - 1px) 64%,
+    calc(100% - 0.1px) 67.6%,
+    calc(100% - 0.4px) 71.6%,
+    calc(100% - 0.2px) 73.6%,
+    calc(100% - 1.2px) 76.3%,
+    calc(100% - 1.5px) 79.4%,
+    calc(100% - 0.4px) 82.2%,
+    calc(100% - 0.1px) 85.1%,
+    calc(100% - 0.4px) 89%,
+    calc(100% - 1.2px) 91.2%,
+    calc(100% - 0px) 93.6%,
+    calc(100% - 0.4px) 96.5%,
+    100% calc(100% - 1px),
+    97.6% calc(100% - 1.3px),
+    94.9% calc(100% - 0.1px),
+    90.3% calc(100% - 0.8px),
+    87.2% calc(100% - 0.6px),
+    84.5% calc(100% - 1px),
+    81.8% calc(100% - 1.1px),
+    79.4% calc(100% - 0.1px),
+    77.1% calc(100% - 1.3px),
+    72.7% calc(100% - 1.4px),
+    70.9% calc(100% - 1px),
+    67% calc(100% - 1px),
+    64.1% calc(100% - 0.8px),
+    61.4% calc(100% - 1px),
+    59.3% calc(100% - 1.4px),
+    54.9% calc(100% - 0.1px),
+    52% calc(100% - 1.4px),
+    49.7% calc(100% - 0.1px),
+    46.2% calc(100% - 0.2px),
+    43.2% calc(100% - 1px),
+    42.1% calc(100% - 0.3px),
+    38% calc(100% - 0.9px),
+    34.8% calc(100% - 1.4px),
+    32.9% calc(100% - 0px),
+    28.5% calc(100% - 0px),
+    25.7% calc(100% - 0.2px),
+    22.9% calc(100% - 1.2px),
+    19.8% calc(100% - 0.8px),
+    16.9% calc(100% - 0.3px),
+    14.4% calc(100% - 0.5px),
+    11% calc(100% - 1.2px),
+    8.9% calc(100% - 0.8px),
+    6.9% calc(100% - 0.1px),
+    2.7% calc(100% - 0.7px),
+    0 100%,
+    1.3px 96.8%,
+    0.2px 94.4%,
+    1.2px 91.1%,
+    0px 87.5%,
+    1.2px 86.1%,
+    0.8px 82.6%,
+    1.2px 79.8%,
+    0.4px 76.5%,
+    1.4px 74.4%,
+    0.2px 70.3%,
+    1.3px 67.6%,
+    0.7px 64%,
+    1.2px 62.7%,
+    1.3px 59.4%,
+    0.5px 55.2%,
+    0.6px 52.3%,
+    0.3px 49.2%,
+    0.3px 47.8%,
+    0.7px 44.4%,
+    0.8px 40.3%,
+    1.1px 39.3%,
+    0.5px 35.2%,
+    0.7px 31.9%,
+    0.7px 30.3%,
+    0.4px 25.8%,
+    0.5px 23%,
+    1.5px 20.3%,
+    1px 17.4%,
+    0.5px 13.9%,
+    0.7px 10.9%,
+    0.5px 8.1%,
+    1.2px 5.6%,
+    0.7px 3.7%
+  );
+} /* 裁得不太齐的纸边 */
+.sheet-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("paper.webp") 0 0 / 300px;
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+} /* 油墨底下透出的纸纹 */
+.p-tl {
+  left: var(--peg-l, 28px);
+}
+.p-tr {
+  left: var(--peg-r, calc(100% - 28px));
+}
+.p-bl,
+.p-br {
+  display: none;
+}
+.sheet-head {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 72px;
+  padding: 6px 22px 0; /* 让开角上的图钉 */
+}
+.sheet-head h1 {
+  margin-right: auto;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.map-hint {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+.map-hint .touch {
+  display: none;
+}
+
+/* 折痕：竖三道、横一道，一侧亮一侧暗 */
+.sheet-folds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --v: linear-gradient(
+    90deg,
+    transparent,
+    rgba(90, 66, 34, 0.045) 46%,
+    rgba(90, 66, 34, 0.13) 49.5%,
+    rgba(255, 255, 255, 0.38) 51.5%,
+    rgba(255, 255, 255, 0.1) 60%,
+    transparent
+  );
+  --h: linear-gradient(
+    180deg,
+    transparent,
+    rgba(90, 66, 34, 0.04) 46%,
+    rgba(90, 66, 34, 0.11) 49.5%,
+    rgba(255, 255, 255, 0.36) 51.5%,
+    rgba(255, 255, 255, 0.1) 60%,
+    transparent
+  );
+  background:
+    var(--v) 25% 0 / 56px 100% no-repeat,
+    var(--v) 50% 0 / 56px 100% no-repeat,
+    var(--v) 75% 0 / 56px 100% no-repeat,
+    var(--h) 0 50% / 100% 56px no-repeat;
+}
+
+/* ---------- 地图窗口（图廓线以内） ---------- */
+.map-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid var(--ink-soft);
+  outline: 1px solid rgba(107, 92, 72, 0.45);
+  outline-offset: 3px;
+}
+.climb-map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+.climb-map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+.climb-map svg:active {
+  cursor: grabbing;
+}
+.map-msg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.sea {
+  fill: var(--sea);
+  stroke: #a9b3a4;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.graticule,
+.shore {
+  fill: none;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+}
+.graticule {
+  stroke: #b9c2b6;
+  stroke-width: 0.6;
+}
+.shore {
+  stroke: #cbd4c9;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.country {
+  fill: var(--land);
+  stroke: var(--border);
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+.country.is-outdoor,
+.region.is-outdoor {
+  fill: var(--fill-outdoor);
+}
+.country.is-gym,
+.region.is-gym {
+  fill: var(--fill-gym);
+}
+.country.is-both,
+.region.is-both {
+  fill: var(--fill-both);
+}
+.region {
+  fill: transparent;
+  stroke: none;
+  vector-effect: non-scaling-stroke;
+} /* 透明但能接住鼠标 */
+.region.has-lines {
+  stroke: #cdbfa3;
+  stroke-width: 0.45;
+}
+.country.is-visited,
+.region.is-visited {
+  stroke: rgba(59, 48, 36, 0.4);
+  stroke-width: 0.7;
+}
+.country.is-hover,
+.region.is-hover {
+  stroke: var(--ink);
+  stroke-width: 1.3;
+}
+
+/* ---------- 钉子 ---------- */
+.pin {
+  cursor: pointer;
+  outline: none;
+}
+.pin-hit {
+  fill: transparent;
+}
+.pin-outdoor .pin-head {
+  fill: var(--outdoor);
+}
+.pin-gym .pin-head {
+  fill: var(--gym);
+}
+.pin-mixed .pin-head {
+  fill: url(#pinMixed);
+}
+.pin-ring {
+  fill: none;
+}
+.pin:focus-visible .pin-ring {
+  fill: #fffaf0;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.pin text {
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: #fff;
+  pointer-events: none;
+}
+.pin-outdoor text {
+  fill: #2e1f00;
+}
+.pin-mixed text {
+  paint-order: stroke;
+  stroke: rgba(30, 24, 16, 0.7);
+  stroke-width: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pin:is(:hover, :focus-visible) .pin-body {
+    transform: scale(1.14);
+  }
+}
+
+/* ---------- 图例：印在左下角，接着图廓线 ---------- */
+.map-legend {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  gap: 26px;
+  padding: 12px 18px 13px 16px;
+  background: var(--paper);
+  border: solid var(--ink-soft);
+  border-width: 1px 1px 0 0;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.map-legend h2 {
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.map-legend p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.cl-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex: none;
+  background: radial-gradient(
+      circle at 34% 30%,
+      rgba(255, 255, 255, 0.6),
+      rgba(255, 255, 255, 0.1) 32%,
+      transparent 60%,
+      rgba(0, 0, 0, 0.3)
+    )
+    var(--c);
+}
+.cl-outdoor {
+  --c: var(--outdoor);
+}
+.cl-gym {
+  --c: var(--gym);
+}
+.cl-swatch {
+  display: inline-block;
+  width: 16px;
+  height: 11px;
+  flex: none;
+  border: 1px solid rgba(59, 48, 36, 0.4);
+}
+.sw-outdoor {
+  background: var(--fill-outdoor);
+}
+.sw-gym {
+  background: var(--fill-gym);
+}
+.sw-both {
+  background: var(--fill-both);
+}
+
+/* ---------- 按钮：印在右上角的白边里 ---------- */
+.map-ctrl {
+  display: flex;
+  border: 1px solid var(--ink-soft);
+}
+.map-ctrl button {
+  width: 30px;
+  height: 28px;
+  font-size: 16px;
+  line-height: 1;
+}
+.map-ctrl button + button {
+  border-left: 1px solid var(--ink-soft);
+}
+.map-ctrl button:hover {
+  background: var(--ink);
+  color: #fbf5e8;
+}
+
+/* ---------- 提示框和弹窗：同一种纸 ---------- */
+.map-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  pointer-events: none;
+  max-width: 240px;
+  padding: 7px 11px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  transition: opacity var(--press) var(--ease-out);
+}
+.map-tip[aria-hidden="true"] {
+  opacity: 0;
+}
+.map-tip strong {
+  display: block;
+  font-weight: 600;
+}
+.map-tip .tip-sub {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.spot-dialog {
+  position: fixed;
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100% - 64px);
+  margin: auto;
+  padding: 34px 28px 28px;
+  border: 0;
+  overflow-y: auto;
+  color: var(--ink);
+}
+.spot-dialog::backdrop {
+  background: rgba(45, 30, 14, 0.42);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spot-dialog {
+    transform-origin: 50% 14px;
+    transition:
+      transform var(--settle) var(--ease-paper),
+      opacity var(--lift-time) var(--ease-out);
+  }
+  .spot-dialog::backdrop {
+    transition: opacity var(--lift-time) var(--ease-out);
+  }
+  @starting-style {
+    .spot-dialog[open] {
+      opacity: 0;
+      transform: translateY(-5px) rotate(-1deg) scale(1.035);
+    }
+    .spot-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  .spot-dialog.closing,
+  .spot-dialog.closing::backdrop {
+    opacity: 0;
+    transition-duration: var(--press);
+    transition-timing-function: var(--ease-out);
+  }
+  .spot-dialog.closing {
+    transform: translateY(-3px) rotate(-0.6deg) scale(1.02);
+  }
+}
+.spot-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 28px;
+  height: 28px;
+  margin: -4px -6px 0 12px;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+.spot-close:hover {
+  color: var(--ink);
+}
+.spot-meta,
+.cl-meta {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.spot-dialog h3 {
+  margin-top: 4px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.spot-note {
+  margin-top: 12px;
+}
+.cluster-list {
+  list-style: none;
+  margin-top: 12px;
+  border-top: 1px solid rgba(107, 92, 72, 0.3);
+}
+.cluster-list button {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(107, 92, 72, 0.3);
+}
+.cluster-list button:hover .cl-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .climb {
+    --m: 14px;
+    padding-top: 170px;
+  }
+  .climb.is-active {
+    place-items: start center;
+  }
+  .map-sheet {
+    aspect-ratio: auto;
+    padding-bottom: 30px;
+  }
+  .sheet-head {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 30px 4px 10px;
+    gap: 4px 12px;
+  }
+  .sheet-head h1 {
+    width: 100%;
+    font-size: 21px;
+  }
+  .sheet-folds {
+    background:
+      var(--v) 50% 0 / 40px 100% no-repeat,
+      var(--h) 0 50% / 100% 40px no-repeat;
+  }
+  .map-hint {
+    margin-right: auto;
+  }
+  .map-hint .desk {
+    display: none;
+  }
+  .map-hint .touch {
+    display: inline;
+  }
+  .map-frame {
+    flex: none;
+  }
+  .climb-map {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 1.9;
+  }
+  .map-legend {
+    position: static;
+    border-width: 1px 0 0;
+  }
+  .cl-meta {
+    grid-column: 2;
+  } /* 重叠钉子的列表：类型换到名字下面 */
+}
+:root {
+  --up: 0px;
+  --fold: 300ms;
+  --paper: #fffcf5;
+  --ink: #212220;
+  --ink-soft: #565852;
+  --outdoor: #d1973c;
+  --gym: #375977;
+  --sea: #e6e9e6;
+  --land: #fcfaf2;
+  --border: #a3a69e;
+  --fill-outdoor: #e7c586;
+  --fill-gym: #9ab6ca;
+  --fill-both: #93ac97;
+  --f: "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+  --step: 4vw;
+}
+body.wd {
+  background: #f3efe8 url(paper.webp) center/420px;
+  background-blend-mode: soft-light;
+  color: var(--ink);
+  font-family: var(--f);
+}
+body:before {
+  content: "";
+  position: absolute;
+  inset: 46px 0 0;
+  pointer-events: none;
+  background: radial-gradient(
+      circle,
+      #363431 0 0.115vw,
+      #827e75 max(0.22vw, 1.5px),
+      #fff9 calc(0.22vw + 1px),
+      transparent calc(0.22vw + 2px)
+    )
+    center top/var(--step) var(--step);
+}
+.wd .top {
+  top: 0;
+  left: 3.4vw;
+  right: 3.4vw;
+  height: 60px;
+  font-weight: 500;
+  font-size: 17px;
+}
+.wd .top .wd-label {
+  padding: 4px;
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+}
+.wd .top .to-home {
+  flex-direction: row;
+}
+.wd .top .to-home i {
+  rotate: 180deg;
+}
+.top a:hover,
+.top button:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.top > a.brand {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 300;
+  letter-spacing: -0.06em;
+  text-decoration: none;
+  font-size: 28px;
+  white-space: nowrap;
+}
+.climb {
+  padding: 94px 5vw 50px;
+}
+.map-sheet {
+  width: min(90vw, calc((100svh - 144px) * 1.72));
+  min-width: min(100%, 670px);
+  --m: clamp(15px, 2.1vw, 38px);
+}
+.sheet-head {
+  height: clamp(78px, 11svh, 118px);
+  padding: 5px 0 0;
+}
+.sheet-head h1 {
+  font: 400 clamp(28px, 3vw, 62px)/1.1 var(--f);
+  letter-spacing: -0.055em;
+}
+.sheet-head h1 [lang="zh"] {
+  font-size: 0.8em;
+}
+.sheet-folds {
+  display: none;
+}
+.sheet-grain {
+  opacity: 0.25;
+}
+.map-sheet .wd-pin,
+.spot-dialog .wd-pin {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  translate: -50% -50%;
+  top: 9px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 33% 22%,
+    #fff 0%,
+    #f0f0ed 14%,
+    #c5c6c4 46%,
+    #989996 73%,
+    #696967 95%
+  );
+  box-shadow:
+    1px 2px 0 #666861,
+    3px 5px 4px #36271359,
+    7px 10px 9px #3f341d36;
+}
+.map-frame {
+  border: 1px solid #25292638;
+  outline: 0;
+}
+.shore {
+  stroke: #d7dcd9;
+  stroke-width: 3;
+}
+.graticule {
+  stroke: #c3c9c6;
+  stroke-width: 0.5;
+}
+.region.has-lines {
+  stroke: #c8c8bc;
+}
+.map-ctrl,
+.map-ctrl button + button,
+.map-legend {
+  border-color: #3335;
+}
+.map-ctrl button {
+  width: 36px;
+  height: 34px;
+  font-size: 20px;
+}
+.map-legend {
+  padding: 12px 20px;
+  gap: 22px;
+}
+.sheet-paper {
+  filter: drop-shadow(2px 3px 2px #29221138) drop-shadow(10px 13px 13px #3c2a1421);
+}
+@media (max-width: 800px) {
+  .map-hint .desk {
+    display: none;
+  }
+  .map-hint .touch {
+    display: inline;
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --step: 8vw;
+  }
+  .wd .top {
+    font-size: 15px;
+  }
+  .top > a.brand {
+    font-size: 24px;
+  }
+  .climb {
+    padding: clamp(84px, 13svh, 135px) 3.8vw 42px;
+  }
+  .map-sheet {
+    width: 100%;
+    min-width: 0;
+    --m: 13px;
+    padding-bottom: 18px;
+  }
+  .sheet-head {
+    height: auto;
+    padding: 32px 4px 14px;
+    gap: 12px;
+  }
+  .sheet-head h1 {
+    font-size: 32px;
+  }
+  .map-legend {
+    padding: 14px 10px;
+    gap: 20px;
+  }
+  .climb-map {
+    height: clamp(200px, 31svh, 320px);
+    aspect-ratio: auto;
+  }
+  .map-sheet .wd-pin {
+    width: 18px;
+    height: 18px;
+  }
+  .map-ctrl button {
+    width: 40px;
+    height: 36px;
+  }
+}
+:root[data-palette="mist"] {
+  --sea: #c9dce7;
+  --land: #fffdf5;
+  --border: #a5a8a2;
+  --outdoor: #b47623;
+  --gym: #203c56;
+  --fill-outdoor: #e6b85b;
+  --fill-gym: #6e9ab7;
+  --fill-both: #54867c;
+  --coast: #b0c8d7;
+  --line: #91b3c8;
+}
+
+:root[data-palette] .graticule {
+  stroke: var(--line);
+  stroke-width: 0.55;
+}
+:root[data-palette] .shore {
+  stroke: var(--coast);
+}
+:root[data-palette] .sea {
+  stroke: var(--line);
+}
+:root[data-palette] .region.has-lines {
+  stroke: var(--border);
+  stroke-width: 0.4;
+}
+.pin-outdoor text {
+  fill: white;
+}
+:root[data-palette="mist"] {
+  --board: #bdcfdf;
+  --board-ink: #19344c;
+  --hole: #41596b;
+  --rimlight: #edf6fc;
+  --paper: #f6fafb;
+  --ink: #183551;
+  --ink-soft: #405b71;
+  --rule: #97acbd;
+  --pinhi: #edf8ff;
+  --pinmid: #acbdcc;
+  --pinlow: #566879;
+  --control: #e5eff6;
+  --nav-hover: #385f82;
+  --paper-blue: #28425f;
+  --highlight: #f2bd6e;
+}
+
+[data-palette] body.wd {
+  background:
+    linear-gradient(120deg, #ffffff09, transparent 55%, #0000000a),
+    url(paper.webp) center/410px var(--board);
+  background-blend-mode: normal, soft-light;
+  --paper-ink: var(--ink);
+  --wd-ink: var(--board-ink);
+  --accent: var(--nav-hover);
+}
+[data-palette] body.wd:before {
+  background-image: radial-gradient(
+    circle,
+    var(--hole) 0 max(0.14vw, 1.25px),
+    color-mix(in srgb, var(--hole), var(--rimlight) 25%) max(0.21vw, 1.65px),
+    var(--rimlight) max(calc(0.22vw + 1px), 2px),
+    transparent max(calc(0.22vw + 2px), 3px)
+  );
+}
+[data-palette] .wd .top > * {
+  color: var(--board-ink);
+}
+[data-palette] .wd .top > a:hover {
+  color: var(--nav-hover);
+}
+[data-palette] .wd-paper {
+  background-color: var(--paper);
+  background-blend-mode: multiply;
+}
+[data-palette] .wd-paper:before {
+  background: linear-gradient(135deg, #fff2, transparent 70%, #00000008);
+}
+[data-palette] .map-legend,
+[data-palette] .map-ctrl,
+[data-palette] .map-ctrl button + button,
+[data-palette] .map-frame,
+[data-palette] .cluster-list,
+[data-palette] .cluster-list button {
+  border-color: var(--rule);
+}
+[data-palette] .map-ctrl {
+  background: var(--control);
+}
+[data-palette] .map-ctrl button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+[data-palette] .map-legend {
+  background: var(--paper);
+  color: var(--ink);
+}
+[data-palette] .map-sheet .wd-pin,
+[data-palette] .spot-dialog .wd-pin {
+  background: radial-gradient(
+    circle at 33% 19%,
+    #fff,
+    var(--pinhi) 14%,
+    var(--pinmid) 52%,
+    var(--pinlow) 90%
+  );
+  box-shadow:
+    1px 2px var(--pinlow),
+    3px 4px 4px #0004,
+    8px 11px 10px #0002;
+}
+[data-palette] .spot-dialog::backdrop {
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+:root[data-palette="mist"] {
+  --gym: #2366c5;
+  --fill-gym: #7eaff3;
+  --fill-both: #519889;
+  --outdoor: #aa6014;
+  --fill-outdoor: #edb569;
+}
+.map-legend .cl-dot,
+.spot-dialog .cl-dot,
+.map-tip .cl-dot {
+  background: var(--c);
+  box-shadow:
+    0 0 0 1.5px var(--paper),
+    0 0 0 2.5px color-mix(in srgb, var(--c) 40%, transparent);
+}
+.cl-swatch {
+  border: 1px solid color-mix(in srgb, var(--ink) 23%, transparent);
+  border-radius: 1px;
+}
+.map-legend p {
+  gap: 10px;
+  margin-top: 6px;
+}
+.pins .pin-body .pin-head {
+  stroke: #fff;
+  stroke-width: 1.65px;
+  filter: drop-shadow(0 1px 1px #20354740);
+}
+.pins .pin-body .pin-ring {
+  fill: color-mix(in srgb, var(--gym), transparent 78%);
+}
+.pins .pin-outdoor .pin-ring {
+  fill: color-mix(in srgb, var(--outdoor), transparent 78%);
+}
+.pins .pin-body text {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 10px;
+  fill: white;
+}
+.pins .pin:focus-visible .pin-ring {
+  stroke: var(--ink);
+  stroke-width: 1.2px;
+}
+:root {
+  --press: 110ms;
+  --ease-out: ease-out;
+  --ease-paper: ease;
+  --lift-time: 150ms;
+  --settle: 240ms;
+}
