@@ -31,8 +31,9 @@ button:focus-visible {
   --top: clamp(62px, 7.5vh, 108px);
   position: relative;
   isolation: isolate;
-  min-height: 600px;
+  height: 100vh;
   height: 100svh;
+  min-height: 320px;
   overflow: hidden;
   background:
     linear-gradient(120deg, #fff4 0%, transparent 38%, #eee7dc3b),
@@ -361,14 +362,11 @@ h1 {
   width: min(27vw, 39svh);
 }
 @media (min-width: 761px) and (min-aspect-ratio: 17/10) {
-  .wall {
-    min-height: 57vw;
-  }
   .panel {
-    --w: 17vw;
+    --w: min(17vw, 31svh);
   }
   .shoe {
-    height: 21vw;
+    height: min(21vw, 39svh);
   }
   .paper {
     min-height: 14vw;
@@ -378,11 +376,10 @@ h1 {
     padding: 17px 5px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px) and (orientation: portrait) {
   .wall {
     --step: 8vw;
     --top: 60px;
-    min-height: max(630px, 132vw);
   }
   .tab {
     font-size: 14px;
@@ -462,7 +459,7 @@ h1 {
     bottom: 48px;
   }
 }
-@media (max-height: 710px) and (max-width: 760px) {
+@media (max-height: 710px) and (max-width: 760px) and (orientation: portrait) {
   .box {
     top: 48%;
     width: 68vw;
@@ -543,7 +540,7 @@ footer {
   stroke-width: 1.15;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px) and (orientation: portrait) {
   .shoe {
     top: 5%;
     height: min(40vw, 26svh);
@@ -741,7 +738,7 @@ footer {
   font-size: max(12px, 5.45cqw);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px) and (orientation: portrait) {
   .box {
     width: min(51vw, 25svh);
     height: min(55vw, 27svh);
@@ -883,13 +880,13 @@ footer {
 .box:has(.quiz) .paper:before {
   display: none;
 }
-@media (min-width: 761px) {
+@media (min-width: 761px), (orientation: landscape) {
   .box {
     min-width: 165px;
     min-height: 206px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px) and (orientation: portrait) {
   .box:has(.quiz) {
     width: min(58vw, 240px);
     height: clamp(218px, 29svh, 275px);
@@ -902,7 +899,7 @@ footer {
     min-height: 24px;
   }
 }
-@media (max-width: 760px) and (max-height: 730px) {
+@media (max-width: 760px) and (max-height: 730px) and (orientation: portrait) {
   .box:has(.quiz) {
     width: min(61vw, 229px);
     top: 46%;
@@ -952,4 +949,55 @@ footer {
 }
 .box.reading .paper em {
   font-style: italic;
+}
+
+/* Reserve room for the contact row and the tallest card before sizing the wordmark. */
+@media (orientation: landscape) {
+  h1 {
+    left: 50%;
+    translate: -50% 0;
+    max-width: calc((100svh - var(--top) - max(6vh, 48px) - max(39svh, 245px) - 12px) / 0.228);
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .wall {
+    --top: 46px;
+  }
+  .panel {
+    --w: min(20vw, 31svh);
+  }
+  .box,
+  .box:has(.quiz) {
+    width: clamp(142px, 40svh, 198px);
+    min-width: 0;
+    height: clamp(158px, 43svh, 219px);
+    min-height: 0;
+  }
+  .lib .box.reading .paper {
+    font-size: 7.8cqw;
+  }
+  .quiz .answers button {
+    min-height: 12cqw;
+  }
+  h1 {
+    max-width: calc((100svh - var(--top) - 54px - clamp(158px, 43svh, 219px)) / 0.228);
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .panel {
+    --space-above-card: max(76px, calc(95svh - 23vw - 342px));
+    --w: min(37vw, 23svh, var(--space-above-card) * 0.87);
+  }
+  .shoe {
+    height: min(40vw, 26svh, var(--space-above-card));
+  }
+  .box {
+    top: min(48%, calc(100% - min(55vw, 27svh) - 12px));
+  }
+  .box:has(.quiz) {
+    top: min(46%, calc(100% - clamp(225px, 30svh, 290px)));
+  }
+  .lib .box.reading .paper:not(.quiz) {
+    font-size: min(7.85cqw, 2.5svh, 24px);
+  }
 }
