@@ -21,6 +21,9 @@ window.CLIMBS = [
   { name: "Bakke", type: "gym", lat: 43.0770, lng: -89.4200 },               // 1976 Observatory Dr
   { name: "Boulders Climbing Gym", type: "gym", lat: 43.0728, lng: -89.3863 }, // Downtown：129 S Carroll St
 
+  // ---- Houston ----
+  { name: "Momentum Katy", type: "gym", lat: 29.7751, lng: -95.8162 },       // 25410 Katy Mills Pkwy, Katy TX
+
   // ---- 北京 ----（位置是大概的，确认分店后再改）
   { name: "CAMP4", type: "gym", lat: 39.9365, lng: 116.4540 },
   { name: "Bloc1", type: "gym", lat: 39.9150, lng: 116.4300 },
